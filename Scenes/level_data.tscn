@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://4wjh2a3x0yar"]
+
+[ext_resource type="Script" uid="uid://bxy2l3fuaa7px" path="res://Globals/LevelData.cs" id="1_72eum"]
+
+[node name="LevelData" type="Node2D" unique_id=655763247]
+script = ExtResource("1_72eum")

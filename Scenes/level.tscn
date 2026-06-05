@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://b2amr3tf5ky8h"]
+
+[ext_resource type="Script" uid="uid://bwqse08jsk6b6" path="res://Scripts/Level.cs" id="1_k5f4k"]
+[ext_resource type="Texture2D" uid="uid://7eoej8gau21o" path="res://Assets/spritesheet.png" id="2_6phgx"]
+[ext_resource type="PackedScene" uid="uid://cuemlwjx68rj6" path="res://Scenes/player.tscn" id="3_6phgx"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_81xng"]
+texture = ExtResource("2_6phgx")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_wqkje"]
+tile_size = Vector2i(64, 64)
+sources/0 = SubResource("TileSetAtlasSource_81xng")
+
+[node name="Level" type="Node" unique_id=155650009 node_paths=PackedStringArray("_layers", "_floor", "_walls", "_target", "_targetBoxes", "_boxes", "_player")]
+script = ExtResource("1_k5f4k")
+_layers = NodePath("Layers")
+_floor = NodePath("Layers/Floor")
+_walls = NodePath("Layers/Walls")
+_target = NodePath("Layers/Target")
+_targetBoxes = NodePath("Layers/TargetBoxes")
+_boxes = NodePath("Layers/Boxes")
+_player = NodePath("Player")
+
+[node name="Layers" type="Node2D" parent="." unique_id=582050238]
+
+[node name="Floor" type="TileMapLayer" parent="Layers" unique_id=29512277]
+tile_set = SubResource("TileSet_wqkje")
+
+[node name="Walls" type="TileMapLayer" parent="Layers" unique_id=1408272338]
+tile_set = SubResource("TileSet_wqkje")
+
+[node name="Target" type="TileMapLayer" parent="Layers" unique_id=480467825]
+tile_set = SubResource("TileSet_wqkje")
+
+[node name="TargetBoxes" type="TileMapLayer" parent="Layers" unique_id=895960652]
+tile_set = SubResource("TileSet_wqkje")
+
+[node name="Boxes" type="TileMapLayer" parent="Layers" unique_id=1071515636]
+tile_set = SubResource("TileSet_wqkje")
+
+[node name="Player" parent="." unique_id=1914782888 instance=ExtResource("3_6phgx")]
