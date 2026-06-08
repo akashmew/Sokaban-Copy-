@@ -15,10 +15,14 @@ public partial class Level : Node
     [Export] GameUi _gameUi;
   
     private Vector2I _playerTile=Vector2I.Zero;
+
+    private bool _gameOver = false;
     
     private Vector2I GetMoveInput(InputEvent @event)
     {
         Vector2I moveDirection = Vector2I.Zero;
+
+        if(_gameOver) return moveDirection;
         if (@event.IsActionPressed("ui_left"))
         {
             moveDirection = Vector2I.Left;
@@ -60,6 +64,20 @@ public partial class Level : Node
         SetupLevel();
     }
 
+    private void CheckGameState()
+    {
+        foreach(var targetCell in _target.GetUsedCells())
+        {
+            if(!IsCellIsBox(targetCell))
+            {
+                return;
+            }
+
+        }
+        _gameOver = true;
+        _gameUi.ShowGameOver();
+    }
+
     private void MovePlayer(Vector2I move)
     {
         if(move == Vector2I.Zero) return;
@@ -73,7 +91,7 @@ public partial class Level : Node
         if(IsCellIsBox(destinationTile)) MoveBox(destinationTile,move);
         PlacePlayer(destinationTile);
         _gameUi.IncrementMoves();
-
+        CheckGameState();
     }
 
 

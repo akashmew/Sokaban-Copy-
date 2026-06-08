@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dkhao66v4d53t" path="res://Scripts/GameUi.cs" id="1_bw2rt"]
 [ext_resource type="LabelSettings" uid="uid://c12xyo2ot10ud" path="res://Scenes/NewIngamelevelLabel.tres" id="1_gek4i"]
 
-[node name="GameUi" type="Control" unique_id=1141121038 node_paths=PackedStringArray("_levelLabel", "_movesLabel", "_bestMovesLabel")]
+[node name="GameUi" type="Control" unique_id=1141121038 node_paths=PackedStringArray("_levelLabel", "_movesLabel", "_bestMovesLabel", "_gameOverPanel")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -14,6 +14,7 @@ script = ExtResource("1_bw2rt")
 _levelLabel = NodePath("MarginContainer/Hb/No")
 _movesLabel = NodePath("MarginContainer/Hb2/No")
 _bestMovesLabel = NodePath("MarginContainer/Hb3/No")
+_gameOverPanel = NodePath("PanelContainer")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=705519389]
 layout_mode = 1
@@ -75,4 +76,24 @@ label_settings = ExtResource("1_gek4i")
 layout_mode = 2
 size_flags_horizontal = 8
 text = "999"
+label_settings = ExtResource("1_gek4i")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=661980846]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1, 1.5600007)
+
+[node name="Label" type="Label" parent="PanelContainer" unique_id=778083896]
+layout_mode = 2
+text = "Game Over"
 label_settings = ExtResource("1_gek4i")
