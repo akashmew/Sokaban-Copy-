@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://bwqse08jsk6b6" path="res://Scripts/Level.cs" id="1_k5f4k"]
 [ext_resource type="Texture2D" uid="uid://7eoej8gau21o" path="res://Assets/spritesheet.png" id="2_6phgx"]
+[ext_resource type="Texture2D" uid="uid://c58jjnj5lgo0d" path="res://Assets/Bg.png" id="2_81xng"]
 [ext_resource type="PackedScene" uid="uid://cuemlwjx68rj6" path="res://Scenes/player.tscn" id="3_6phgx"]
+[ext_resource type="PackedScene" uid="uid://b5e8mf87wxkxq" path="res://Scenes/game_ui.tscn" id="5_wqkje"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_81xng"]
 texture = ExtResource("2_6phgx")
@@ -29,7 +31,7 @@ texture_region_size = Vector2i(64, 64)
 tile_size = Vector2i(64, 64)
 sources/0 = SubResource("TileSetAtlasSource_81xng")
 
-[node name="Level" type="Node" unique_id=155650009 node_paths=PackedStringArray("_layers", "_floor", "_walls", "_target", "_targetBoxes", "_boxes", "_player")]
+[node name="Level" type="Node" unique_id=155650009 node_paths=PackedStringArray("_layers", "_floor", "_walls", "_target", "_targetBoxes", "_boxes", "_player", "_gameUi")]
 script = ExtResource("1_k5f4k")
 _layers = NodePath("Layers")
 _floor = NodePath("Layers/Floor")
@@ -38,6 +40,13 @@ _target = NodePath("Layers/Target")
 _targetBoxes = NodePath("Layers/TargetBoxes")
 _boxes = NodePath("Layers/Boxes")
 _player = NodePath("Player")
+_gameUi = NodePath("GameUi")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=116011689]
+modulate = Color(2.3133948, 2.3133948, 2.3133948, 1)
+position = Vector2(532, 312)
+scale = Vector2(1.4799994, 1)
+texture = ExtResource("2_81xng")
 
 [node name="Layers" type="Node2D" parent="." unique_id=582050238]
 
@@ -57,3 +66,5 @@ tile_set = SubResource("TileSet_wqkje")
 tile_set = SubResource("TileSet_wqkje")
 
 [node name="Player" parent="." unique_id=1914782888 instance=ExtResource("3_6phgx")]
+
+[node name="GameUi" parent="." unique_id=1141121038 instance=ExtResource("5_wqkje")]

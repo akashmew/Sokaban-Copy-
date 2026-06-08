@@ -11,6 +11,8 @@ public partial class Level : Node
     [Export] TileMapLayer _targetBoxes;
     [Export] TileMapLayer _boxes;
     [Export] AnimatedSprite2D _player;
+
+    [Export] GameUi _gameUi;
   
     private Vector2I _playerTile=Vector2I.Zero;
     
@@ -43,6 +45,11 @@ public partial class Level : Node
 
     public override void _UnhandledInput(InputEvent @event)
     {
+        if(@event.IsActionPressed("ui_cancel"))
+        {
+            GameManager.LoadLevelSelector();
+            return;
+        }
        Vector2I moveInput = GetMoveInput(@event);
        MovePlayer(moveInput);
     }
@@ -51,13 +58,22 @@ public partial class Level : Node
     public override void _Ready()
     {
         SetupLevel();
-       
     }
 
     private void MovePlayer(Vector2I move)
     {
+        if(move == Vector2I.Zero) return;
         Vector2I destinationTile = _playerTile + move;
+        if (IsCellWall(destinationTile))
+        {
+            return;
+        }
+        if(IsCellIsBox(destinationTile) && !BoxCanMove(destinationTile,move)) return;
+
+        if(IsCellIsBox(destinationTile)) MoveBox(destinationTile,move);
         PlacePlayer(destinationTile);
+        _gameUi.IncrementMoves();
+
     }
 
 
@@ -72,6 +88,37 @@ public partial class Level : Node
             }
         }
     }
+
+    private void MoveBox(Vector2I boxCell,Vector2I direction)
+    {
+        Vector2I destinationCell = boxCell + direction;
+        _boxes.EraseCell(boxCell);
+
+        TileType layerType = TileType.boxes;
+        if (_target.GetUsedCells().Contains(destinationCell))
+        {
+            layerType = TileType.targetBoxes;
+        }
+        _boxes.SetCell(destinationCell,0,GetAtlasCoord(layerType));
+    }
+    private bool IsCellWall(Vector2I cell)
+    {
+       return _walls.GetUsedCells().Contains(cell);
+    }
+    private bool IsCellIsBox(Vector2I cell)
+    {
+       return _boxes.GetUsedCells().Contains(cell);
+    }
+    private bool CellIsEmpty(Vector2I cell)
+    {
+       return !IsCellIsBox(cell) && !IsCellWall(cell);
+    }
+
+    private bool BoxCanMove(Vector2I boxCell,Vector2I direction)
+    {
+        return CellIsEmpty(boxCell+direction);
+    }
+
 
     private void CentreTheMap()
     {
@@ -122,9 +169,9 @@ public partial class Level : Node
        
     }
 
-    private void SetupLevel()
+    public void SetupLevel()
     {
-        LevelLayout levelData = LevelData.GetLayout(1);
+        LevelLayout levelData = LevelData.GetLayout(GameManager.SelectedLevel);
         ClearAll();
         SetupTileLayer(TileType.floors,_floor,levelData);
         SetupTileLayer(TileType.walls,_walls,levelData);

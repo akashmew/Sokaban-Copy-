@@ -2,6 +2,7 @@ using Godot;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 public partial class LevelData : Node
 {
@@ -41,5 +42,8 @@ public partial class LevelData : Node
         return Instance.levelDataDict[level];
     }
   
-
+    public static int[] GetNumOfLevels()
+    {
+        return Instance.levelDataDict.Keys.ToArray();
+    }
 }

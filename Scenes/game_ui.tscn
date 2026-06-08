@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://b5e8mf87wxkxq"]
+
+[ext_resource type="Script" uid="uid://dkhao66v4d53t" path="res://Scripts/GameUi.cs" id="1_bw2rt"]
+[ext_resource type="LabelSettings" uid="uid://c12xyo2ot10ud" path="res://Scenes/NewIngamelevelLabel.tres" id="1_gek4i"]
+
+[node name="GameUi" type="Control" unique_id=1141121038 node_paths=PackedStringArray("_levelLabel", "_movesLabel", "_bestMovesLabel")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bw2rt")
+_levelLabel = NodePath("MarginContainer/Hb/No")
+_movesLabel = NodePath("MarginContainer/Hb2/No")
+_bestMovesLabel = NodePath("MarginContainer/Hb3/No")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=705519389]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 16
+
+[node name="Hb" type="HBoxContainer" parent="MarginContainer" unique_id=966509709]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="MarginContainer/Hb" unique_id=1463858483]
+custom_minimum_size = Vector2(12, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Level"
+label_settings = ExtResource("1_gek4i")
+
+[node name="No" type="Label" parent="MarginContainer/Hb" unique_id=503033036]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "00"
+label_settings = ExtResource("1_gek4i")
+
+[node name="Hb2" type="HBoxContainer" parent="MarginContainer" unique_id=1681141050]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 12
+
+[node name="Moves" type="Label" parent="MarginContainer/Hb2" unique_id=504302885]
+custom_minimum_size = Vector2(12, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Moves"
+label_settings = ExtResource("1_gek4i")
+
+[node name="No" type="Label" parent="MarginContainer/Hb2" unique_id=1696883181]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "00"
+label_settings = ExtResource("1_gek4i")
+
+[node name="Hb3" type="HBoxContainer" parent="MarginContainer" unique_id=1620421924]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="MarginContainer/Hb3" unique_id=1917038670]
+custom_minimum_size = Vector2(12, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Best"
+label_settings = ExtResource("1_gek4i")
+
+[node name="No" type="Label" parent="MarginContainer/Hb3" unique_id=1478486667]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "999"
+label_settings = ExtResource("1_gek4i")
